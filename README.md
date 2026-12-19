@@ -1,7 +1,7 @@
 # Nats Terminal User Interface
 
 - No Ai
-- Use bubble tea
+- Use [tview](https://github.com/rivo/tview)
 - Interactive CLI
 
 ## Commands
@@ -24,14 +24,14 @@ flowchart TD
 
 ## Tasks
 
-- ✅ Setup initial terminal UI
-- ✅ Get nats url
-- ✅ Show commands
-- ✅ Share nats url with other command Models
-- ▶️ Publish
-    - ✅ UI
-    - ▶️ Functionality
-- ⬜ Subscribe
-- ⬜ Request
-- ⬜ Reply
-- ⬜ Fix text input cursor blinking issue
+- [ ] Setup initial terminal UI --doing
+- [ ] Get nats url
+- [ ] Show commands
+- [ ] Share nats url with other command Models
+- [ ] Publish
+    - [ ] UI
+    - [ ] Functionality
+- [ ] Subscribe
+- [ ] Request
+- [ ] Reply
+- [ ] Fix text input cursor blinking issue
