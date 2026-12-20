@@ -1,8 +1,11 @@
 package page
 
-import "github.com/rivo/tview"
+import (
+	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
+	"github.com/rivo/tview"
+)
 
-func GetRequestPage() *tview.Flex {
+func GetRequestPage(state *store.State) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Request page").
 		SetTextAlign(tview.AlignCenter)

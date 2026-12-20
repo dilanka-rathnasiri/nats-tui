@@ -12,6 +12,7 @@ import (
 
 func Run() {
 	pages := tview.NewPages()
+	app := tview.NewApplication().SetRoot(pages, true)
 
 	state := store.State{
 		SetCurrentPage: func(pageName constant.PageName) {
@@ -19,13 +20,19 @@ func Run() {
 		},
 	}
 
-	pages.AddPage(string(constant.PageNameInit), page.GetInitPage(&state), true, true).
-		AddPage(string(constant.PageNamePublish), page.GetPublishPage(), true, false).
-		AddPage(string(constant.PageNameSubscribe), page.GetSubscribePage(), true, false).
-		AddPage(string(constant.PageNameRequest), page.GetRequestPage(), true, false).
-		AddPage(string(constant.PageNameReply), page.GetReplyPage(), true, false)
+	pages.AddPage(string(constant.PageNameInit), page.GetInitPage(&state), true, true)
 
-	app := tview.NewApplication().SetRoot(pages, true)
+	otherPageMappings := map[constant.PageName]func(*store.State) *tview.Flex{
+		constant.PageNameConfig:    page.GetConfigPage,
+		constant.PageNamePublish:   page.GetPublishPage,
+		constant.PageNameSubscribe: page.GetSubscribePage,
+		constant.PageNameRequest:   page.GetRequestPage,
+		constant.PageNameReply:     page.GetReplyPage,
+	}
+
+	for p, f := range otherPageMappings {
+		pages.AddPage(string(p), f(&state), true, false)
+	}
 
 	// global routing
 	pages.SetInputCapture(func(event *tcell.EventKey) *tcell.EventKey {
@@ -40,6 +47,7 @@ func Run() {
 		return event
 	})
 
+	// this is blocking one
 	if err := app.Run(); err != nil {
 		slog.Error("Error in start app", "error", err)
 	}

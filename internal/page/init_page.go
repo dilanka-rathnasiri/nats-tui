@@ -13,21 +13,31 @@ func GetInitPage(state *store.State) *tview.Flex {
 		SetText("Nats TUI").
 		SetTextAlign(tview.AlignCenter)
 
-	list := tview.NewList().
-		AddItem("Publish", "", 0, nil).
-		AddItem("Subscribe", "", 0, nil).
-		AddItem("Request", "", 0, nil).
-		AddItem("Reply", "", 0, nil)
+	pageNamesText := []string{
+		"Config",
+		"Publish",
+		"Subscribe",
+		"Request",
+		"Reply",
+	}
+
+	list := tview.NewList()
+
+	for _, t := range pageNamesText {
+		list.AddItem(t, "", 0, nil)
+	}
 
 	list.SetSelectedFunc(func(i int, s1, s2 string, r rune) {
 		switch i {
 		case 0:
-			state.SetCurrentPage(constant.PageNamePublish)
+			state.SetCurrentPage(constant.PageNameConfig)
 		case 1:
-			state.SetCurrentPage(constant.PageNameSubscribe)
+			state.SetCurrentPage(constant.PageNamePublish)
 		case 2:
-			state.SetCurrentPage(constant.PageNameRequest)
+			state.SetCurrentPage(constant.PageNameSubscribe)
 		case 3:
+			state.SetCurrentPage(constant.PageNameRequest)
+		case 4:
 			state.SetCurrentPage(constant.PageNameReply)
 		default:
 			slog.Error("Invalid index", "i", i)

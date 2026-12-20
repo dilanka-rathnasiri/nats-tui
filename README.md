@@ -1,6 +1,6 @@
 # Nats Terminal User Interface
 
-- No Ai
+- Only use Ai for repetitive helpers
 - Use [tview](https://github.com/rivo/tview)
 - Interactive CLI
 
