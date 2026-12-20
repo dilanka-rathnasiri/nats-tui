@@ -1,12 +1,13 @@
 package app
 
 import (
+	"log/slog"
+
 	"github.com/dilanka-rathnasiri/nats-tui/internal/constant"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/page"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
 	"github.com/gdamore/tcell/v2"
 	"github.com/rivo/tview"
-	"log/slog"
 )
 
 func Run() {
