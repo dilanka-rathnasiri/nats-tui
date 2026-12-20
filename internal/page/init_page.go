@@ -1,8 +1,14 @@
 package page
 
-import "github.com/rivo/tview"
+import (
+	"log/slog"
 
-func GetInitPage() *tview.Flex {
+	"github.com/dilanka-rathnasiri/nats-tui/internal/constant"
+	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
+	"github.com/rivo/tview"
+)
+
+func GetInitPage(state *store.State) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Nats TUI").
 		SetTextAlign(tview.AlignCenter)
@@ -12,6 +18,21 @@ func GetInitPage() *tview.Flex {
 		AddItem("Subscribe", "", 0, nil).
 		AddItem("Request", "", 0, nil).
 		AddItem("Reply", "", 0, nil)
+
+	list.SetSelectedFunc(func(i int, s1, s2 string, r rune) {
+		switch i {
+		case 0:
+			state.SetCurrentPage(constant.PageNamePublish)
+		case 1:
+			state.SetCurrentPage(constant.PageNameSubscribe)
+		case 2:
+			state.SetCurrentPage(constant.PageNameRequest)
+		case 3:
+			state.SetCurrentPage(constant.PageNameReply)
+		default:
+			slog.Error("Invalid index", "i", i)
+		}
+	})
 
 	flexList := tview.NewFlex().
 		SetDirection(tview.FlexColumn).
