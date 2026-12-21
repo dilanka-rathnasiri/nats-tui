@@ -21,17 +21,3 @@ flowchart TD
     B -- Enter request --> E[Show `subject` and `message`]
     B -- Enter reply --> F[Show `subject` and `message`]
 ```
-
-## Tasks
-
-- [ ] Setup initial terminal UI --doing
-- [ ] Get nats url
-- [ ] Show commands
-- [ ] Share nats url with other command Models
-- [ ] Publish
-    - [ ] UI
-    - [ ] Functionality
-- [ ] Subscribe
-- [ ] Request
-- [ ] Reply
-- [ ] Fix text input cursor blinking issue
