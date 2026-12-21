@@ -11,36 +11,28 @@ func GetConfigPage(state *store.State) *tview.Flex {
 		SetTextAlign(tview.AlignCenter)
 
 	urlText := tview.NewTextView().
-		SetText("Url: ")
+		SetText("Nats url: " + state.NatsUrl).
+		SetTextAlign(tview.AlignCenter)
 
-	urlInp := tview.NewInputField()
+	host := ""
+	port := ""
 
-	urlFlex := tview.NewFlex().
-		SetDirection(tview.FlexColumn).
-		AddItem(urlText, 0, 1, false).
-		AddItem(urlInp, 0, 1, true)
-
-	portText := tview.NewTextView().
-		SetText("Port: ")
-
-	portInp := tview.NewInputField()
-
-	portFlex := tview.NewFlex().
-		SetDirection(tview.FlexColumn).
-		AddItem(portText, 0, 1, false).
-		AddItem(portInp, 0, 1, false)
-
-	btn := tview.NewButton("Save")
-
-	btnFlex := tview.NewFlex().
-		AddItem(nil, 0, 2, false).
-		AddItem(btn, 0, 1, false).
-		AddItem(nil, 0, 2, false)
+	form := tview.NewForm().
+		AddInputField("Host", "", 0, nil, func(text string) {
+			host = text
+		}).
+		AddInputField("Port", "", 0, nil, func(text string) {
+			port = text
+		}).
+		AddButton("Save", func() {
+			natsUrl := "nats://" + host + ":" + port
+			state.NatsUrl = natsUrl
+			urlText.SetText("Nats url: " + natsUrl)
+		})
 
 	return tview.NewFlex().
 		SetDirection(tview.FlexRow).
 		AddItem(header, 1, 0, false).
-		AddItem(urlFlex, 0, 1, true).
-		AddItem(portFlex, 0, 1, false).
-		AddItem(btnFlex, 1, 0, false)
+		AddItem(form, 0, 1, true).
+		AddItem(urlText, 1, 0, false)
 }
