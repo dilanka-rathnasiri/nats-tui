@@ -1,6 +1,9 @@
 package page
 
 import (
+	"log/slog"
+
+	"github.com/dilanka-rathnasiri/nats-tui/internal/connection"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
 	"github.com/rivo/tview"
 )
@@ -24,10 +27,16 @@ func GetConfigPage(state *store.State) *tview.Flex {
 		AddInputField("Port", "", 0, nil, func(text string) {
 			port = text
 		}).
-		AddButton("Save", func() {
+		AddButton("Connect", func() {
 			natsUrl := "nats://" + host + ":" + port
 			state.NatsUrl = natsUrl
 			urlText.SetText("Nats url: " + natsUrl)
+			conn, err := connection.ConnectToNats(natsUrl)
+			if err != nil {
+				slog.Error("Error when connecting to nats", "natsUrl", natsUrl, "error", err)
+				return
+			}
+			state.NatsConn = conn
 		})
 
 	return tview.NewFlex().
