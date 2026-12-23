@@ -18,6 +18,7 @@ func Run() {
 		SetCurrentPage: func(pageName constant.PageName) {
 			pages.SwitchToPage(string(pageName))
 		},
+		QueueUpdateDraw: app.QueueUpdateDraw,
 	}
 
 	pages.AddPage(string(constant.PageNameInit), page.GetInitPage(&state), true, true)

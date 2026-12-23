@@ -11,6 +11,14 @@ func PublishMsgToSubject(conn *nats.Conn, subject, msg string) error {
 	return conn.Publish(subject, []byte(msg))
 }
 
+func SubscribeSubject(conn *nats.Conn, subject string, msgHandler func(string)) (*nats.Subscription, error) {
+	natsMsgHandler := nats.MsgHandler(func(msg *nats.Msg) {
+		data := string(msg.Data)
+		msgHandler(data)
+	})
+	return conn.Subscribe(subject, natsMsgHandler)
+}
+
 func RequestMsgToSubject(conn *nats.Conn, subject, msg string) (string, error) {
 	reply, err := conn.Request(subject, []byte(msg), 5*time.Second)
 	if err != nil {
