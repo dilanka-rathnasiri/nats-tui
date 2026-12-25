@@ -27,3 +27,15 @@ func RequestMsgToSubject(conn *nats.Conn, subject, msg string) (string, error) {
 	}
 	return string(reply.Data), nil
 }
+
+func ReplySubject(conn *nats.Conn, subject, replyMsg string, msgHandler func(string)) (*nats.Subscription, error) {
+	natsMsgHandler := nats.MsgHandler(func(requestMsg *nats.Msg) {
+		err := PublishMsgToSubject(conn, requestMsg.Reply, replyMsg)
+		if err != nil {
+			slog.Error("Error in Replying a message", "subject", subject, "requestMessage", requestMsg, "err", err)
+			return
+		}
+		msgHandler(string(requestMsg.Data))
+	})
+	return conn.Subscribe(subject, natsMsgHandler)
+}

@@ -35,10 +35,8 @@ func GetSubscribePage(state *store.State) *tview.Flex {
 				return
 			}
 
-			_, err := service.SubscribeSubject(state.NatsConn, subject, msgHandler)
-			if err != nil {
+			if _, err := service.SubscribeSubject(state.NatsConn, subject, msgHandler); err != nil {
 				slog.Error("Error in subscribing to subject", "subject", subject, "err", err)
-				return
 			}
 		})
 
