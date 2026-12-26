@@ -3,12 +3,13 @@ package page
 import (
 	"log/slog"
 
+	"github.com/dilanka-rathnasiri/nats-tui/internal/common"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/connection"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
 	"github.com/rivo/tview"
 )
 
-func GetConfigPage(state *store.State) *tview.Flex {
+func GetConfigPage(state *store.Session, ChangeStatusFn common.ChangeStatusFn) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Config page").
 		SetTextAlign(tview.AlignCenter)
@@ -31,12 +32,15 @@ func GetConfigPage(state *store.State) *tview.Flex {
 			natsUrl := "nats://" + host + ":" + port
 			state.NatsUrl = natsUrl
 			urlText.SetText("Nats url: " + natsUrl)
+
 			conn, err := connection.ConnectToNats(natsUrl)
 			if err != nil {
 				slog.Error("Error when connecting to nats", "natsUrl", natsUrl, "error", err)
 				return
 			}
+
 			state.NatsConn = conn
+			ChangeStatusFn(common.ConnectionStatusConnected)
 		})
 
 	return tview.NewFlex().

@@ -8,7 +8,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-func GetRequestPage(state *store.State) *tview.Flex {
+func GetRequestPage(state *store.Session) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Request page").
 		SetTextAlign(tview.AlignCenter)

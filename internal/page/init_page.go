@@ -3,12 +3,12 @@ package page
 import (
 	"log/slog"
 
-	"github.com/dilanka-rathnasiri/nats-tui/internal/constant"
+	"github.com/dilanka-rathnasiri/nats-tui/internal/common"
 	"github.com/dilanka-rathnasiri/nats-tui/internal/store"
 	"github.com/rivo/tview"
 )
 
-func GetInitPage(state *store.State) *tview.Flex {
+func GetInitPage(state *store.Session) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Nats TUI").
 		SetTextAlign(tview.AlignCenter)
@@ -30,15 +30,15 @@ func GetInitPage(state *store.State) *tview.Flex {
 	list.SetSelectedFunc(func(i int, s1, s2 string, r rune) {
 		switch i {
 		case 0:
-			state.SetCurrentPage(constant.PageNameConfig)
+			state.SetCurrentPage(common.PageNameConfig)
 		case 1:
-			state.SetCurrentPage(constant.PageNamePublish)
+			state.SetCurrentPage(common.PageNamePublish)
 		case 2:
-			state.SetCurrentPage(constant.PageNameSubscribe)
+			state.SetCurrentPage(common.PageNameSubscribe)
 		case 3:
-			state.SetCurrentPage(constant.PageNameRequest)
+			state.SetCurrentPage(common.PageNameRequest)
 		case 4:
-			state.SetCurrentPage(constant.PageNameReply)
+			state.SetCurrentPage(common.PageNameReply)
 		default:
 			slog.Error("Invalid index", "i", i)
 		}

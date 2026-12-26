@@ -8,7 +8,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-func GetPublishPage(state *store.State) *tview.Flex {
+func GetPublishPage(state *store.Session) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Publish page").
 		SetTextAlign(tview.AlignCenter)

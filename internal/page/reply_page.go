@@ -8,7 +8,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-func GetReplyPage(state *store.State) *tview.Flex {
+func GetReplyPage(state *store.Session) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Reply page").
 		SetTextAlign(tview.AlignCenter)

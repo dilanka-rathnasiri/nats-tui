@@ -8,7 +8,7 @@ import (
 	"github.com/rivo/tview"
 )
 
-func GetSubscribePage(state *store.State) *tview.Flex {
+func GetSubscribePage(state *store.Session) *tview.Flex {
 	header := tview.NewTextView().
 		SetText("Subscribe page").
 		SetTextAlign(tview.AlignCenter)
