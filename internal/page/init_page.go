@@ -28,20 +28,25 @@ func GetInitPage(state *store.Session) *tview.Flex {
 	}
 
 	list.SetSelectedFunc(func(i int, s1, s2 string, r rune) {
+		var pageName common.PageName
 		switch i {
 		case 0:
-			state.SetCurrentPage(common.PageNameConfig)
+			pageName = common.PageNameConfig
 		case 1:
-			state.SetCurrentPage(common.PageNamePublish)
+			pageName = common.PageNamePublish
 		case 2:
-			state.SetCurrentPage(common.PageNameSubscribe)
+			pageName = common.PageNameSubscribe
 		case 3:
-			state.SetCurrentPage(common.PageNameRequest)
+			pageName = common.PageNameRequest
 		case 4:
-			state.SetCurrentPage(common.PageNameReply)
+			pageName = common.PageNameReply
 		default:
 			slog.Error("Invalid index", "i", i)
+			return
 		}
+
+		state.SetCurrentPage(pageName)
+		state.ChangeFooterFn(pageName)
 	})
 
 	flexList := tview.NewFlex().

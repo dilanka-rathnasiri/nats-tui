@@ -12,4 +12,5 @@ type Session struct {
 	NatsUrl         string
 	NatsConn        *nats.Conn
 	QueueUpdateDraw func(func()) *tview.Application
+	ChangeFooterFn  common.ChangeFooterFn
 }
